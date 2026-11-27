@@ -944,6 +944,8 @@ contribution_table["share of score"] = contribution_table[
 contribution_table.to_csv(RESULTS_DIR / "contributions.csv", index=False)
 
 # %%
+SI2 = SI_DIR / "SI2 - conversions used.xlsx"
+
 VALUE = "kg CO2-eq per m2 panel"
 TOP_N = 15
 GRID = "electricity, medium voltage, at grid"
@@ -1165,7 +1167,9 @@ with pd.ExcelWriter(
     mc_summary.to_excel(writer, sheet_name="MC summary")
     mc_runs.to_excel(writer, sheet_name="MC runs")
     levels.round(2).to_excel(writer, sheet_name="levels")
-    top_inputs.round(3).to_excel(writer, sheet_name="CA: top inputs")
-    bom_bridge.round(2).to_excel(writer, sheet_name="CA: R1 BoM vs full LCI")
-    matching.round(2).to_excel(writer, sheet_name="CA: R4 matching")
-    matching_summary.round(2).to_excel(writer, sheet_name="CA: R4 matching summary")
+    top_inputs.round(3).to_excel(writer, sheet_name="CA - top inputs")
+    bom_bridge.round(2).to_excel(writer, sheet_name="CA - R1 BoM vs full LCI")
+    matching.round(2).to_excel(writer, sheet_name="CA - R4 matching")
+    matching_summary.round(2).to_excel(writer, sheet_name="CA - R4 matching summary")
+
+# %%
