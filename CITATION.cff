@@ -16,7 +16,7 @@ repository-code: "https://github.com/mintjesba/dpp-lca-repo"
 # doi: "10.5281/zenodo.XXXXXXX"
 authors: &authors
   - family-names: Mintjes
-    given-names: Berend Arne
+    given-names: Berend
     email: b.a.mintjes@cml.leidenuniv.nl
     affiliation: "Institute of Environmental Sciences (CML), Leiden University"
   - family-names: Li

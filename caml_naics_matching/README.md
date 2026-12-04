@@ -33,4 +33,8 @@ A GPU is not needed; on a CPU the script takes a few minutes.
 
 ## Output
 
-`data/caml_top5_naics.csv`: one row per input description and rank (1–5), with the NAICS code, title and index description, BEA code, cosine score and the number of index items (votes) for that code. The next steps of the CAML route are described in the main README.
+`data/caml_top5_naics.csv` (not tracked by git): one row per input description and rank (1–5), with the NAICS code, title and index description, BEA code, cosine score and the number of index items (votes) for that code. The result used in the article is stored in SI2, sheet `caml_top5`.
+
+## From NAICS codes to EXIOBASE
+
+The NAICS codes are linked to EXIOBASE 3 hybrid products with the published NAICS 2017–EXIOBASE 3 concordance (SI2, sheet `naics2017_exiobase3p`). Where the concordance gives several products for a NAICS code, one was selected by hand, based only on the NAICS code description. The candidates, the selected product and the reason are in SI2, sheet `top1_naics_to_exio3h`. SI2 sheets `caml_automated` (top-1 code) and `caml_human_in_the_loop` (top-5 codes) apply this table to the LCI inputs.

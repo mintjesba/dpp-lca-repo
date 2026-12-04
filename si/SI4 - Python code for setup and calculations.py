@@ -276,7 +276,6 @@ prod_name_map = exio3h_name_prod.T.to_dict(orient="records")[0]
 # external data.
 GRID_ELECTRICITY = "electricity, medium voltage, at grid"
 GRID_MIX_YEAR = 2011
-grid_mix_filename = SI_DIR.parent / "data" / "owid_grid_mix.csv"
 
 OWID_TO_EXIO3 = {
     "Coal": "C_POWC",  # Electricity by coal
@@ -291,7 +290,7 @@ OWID_TO_EXIO3 = {
 }
 OWID_TO_DPP_LOCATION = {"CHN": "CN", "DEU": "DE", "NOR": "NO", "KOR": "KR", "USA": "US"}
 
-owid = pd.read_csv(grid_mix_filename)
+owid = pd.read_excel(conv_table_filename, sheet_name="grid_mix")
 unmapped = set(owid.columns) - {"Entity", "Code", "Year"} - set(OWID_TO_EXIO3)
 if unmapped:
     raise ValueError(f"OWID sources without an EXIOBASE category: {unmapped}")
@@ -354,7 +353,7 @@ for db, conv in zip(
             if location not in grid_shares.index or len(regions) != 1:
                 raise ValueError(
                     f"No grid mix for location {location}: add it to "
-                    f"{grid_mix_filename.name} and OWID_TO_DPP_LOCATION"
+                    f"SI2 (sheet: grid mix) and OWID_TO_DPP_LOCATION"
                 )
             for product, share in grid_shares.loc[location].items():
                 if share == 0:

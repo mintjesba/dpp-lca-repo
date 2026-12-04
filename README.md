@@ -11,7 +11,7 @@ It implements a proof of concept in which life cycle inventory (LCI) data stored
 ```
 .
 ├── README.md
-├── LICENSE                    MIT licence (code); data and results are CC BY 4.0, see Licence
+├── LICENSE                    MIT licence (code); data are CC BY 4.0, see Licence
 ├── CITATION.cff               citation metadata (GitHub "Cite this repository")
 ├── .zenodo.json               metadata for the Zenodo archive
 ├── environment.yml            conda environment for the LCA calculations (dpp-lca)
@@ -20,17 +20,12 @@ It implements a proof of concept in which life cycle inventory (LCI) data stored
 │   ├── SI2 - conversions used.xlsx                       mappings to EXIOBASE 3 hybrid, ecoinvent and biosphere3
 │   ├── SI3 - LCA Results.xlsx                            deterministic and Monte Carlo results, contribution analysis
 │   └── SI4 - Python code for setup and calculations.py   main calculation script
-├── scripts/                   analyses run after SI4: contribution analysis, figures, R3 checks, CAML route
-├── caml_naics_matching/       CAML matching of LCI input descriptions to NAICS codes (own environment)
+├── data/external/             input folder for the CAML matching (see its README)
 ├── exio3_in_brightway2/       import of EXIOBASE 3 hybrid into Brightway 2
-├── data/
-│   ├── owid_grid_mix.csv                           2011 electricity generation by source, for the grid mixes
-│   ├── caml_top5_naics.csv                         CAML's top-5 NAICS codes per input (from caml_naics_matching)
-│   ├── naics_to_exio3h.csv                         selected EXIOBASE 3 hybrid product per NAICS code (CAML route)
-│   ├── technological_representativeness_scores.xlsx  pedigree scores of the foreground-background links (SI2)
-│   └── external/                                   third-party files, not tracked (see its README)
-└── results/                   outputs of SI4 and scripts/
+└── caml_naics_matching/       CAML matching of LCI input descriptions to NAICS codes (own environment)
 ```
+
+SI4 writes its outputs to `results/`, which is not part of this repository. All results reported in the article are in SI3, including the 100 Monte Carlo runs per case.
 
 ## Requirements
 
@@ -55,7 +50,7 @@ These datasets are not included in this repository:
 | ecoinvent | 3.10, cut-off | [ecoinvent.org](https://ecoinvent.org) (licence required) | proprietary |
 | LCIA methods: EF v3.1 and IPCC 2013 (climate change, GWP100) | ecoinvent 3.9 LCIA implementation | installed by `bw2setup()` in bw2io 0.8.12 | |
 | IEA PVPS Task 12 LCI data (source of SI1) | Frischknecht et al. (2020) | [doi:10.2172/1561526](https://doi.org/10.2172/1561526) | see report |
-| NAICS index and NAICS–EXIOBASE concordance (CAML route) | NAICS 2017 | see `data/external/README.md` | |
+| NAICS 2017 index (CAML matching only) | 2017 | see `data/external/README.md` | |
 
 ## Reproducing the results
 
@@ -71,40 +66,16 @@ conda activate dpp-lca
 python "si/SI4 - Python code for setup and calculations.py"
 ```
 
-The script can also be run cell by cell (`# %%`) in VS Code, Spyder or Jupyter. File paths are resolved relative to the script. It copies `exiobase_in_bw` to a new project `dpp_lca`, builds the DPP and conversion databases from SI1 and SI2, and calculates all cases (R1–R5), the Monte Carlo runs (100 per case) and the contribution analysis. It writes `results/results.csv`, `scores.csv`, `grid_mix.csv`, `contributions.csv`, `monte_carlo_runs.csv` and `monte_carlo_summary.csv`, and rewrites `si/SI3 - LCA Results.xlsx`.
+The script can also be run cell by cell (`# %%`) in VS Code, Spyder or Jupyter. File paths are resolved relative to the script. It copies `exiobase_in_bw` to a new project `dpp_lca`, builds the DPP and conversion databases from SI1 and SI2, and calculates all cases (R1–R5), the Monte Carlo runs (100 per case) and the contribution analysis. It writes `results/results.csv`, `scores.csv`, `grid_mix.csv`, `contributions.csv`, `monte_carlo_runs.csv` and `monte_carlo_summary.csv`, and updates the result sheets in `si/SI3 - LCA Results.xlsx`.
 
-### 3. Figures and further analyses
+### 3. CAML matching (R4)
 
-Run from the repository root in the `dpp-lca` environment, after SI4:
-
-| Script | Output | Used for |
-|---|---|---|
-| `scripts/plot_results_figure.py` | `results/figure_1_results.png/.pdf` | Figure 4 of the article |
-| `scripts/plot_monte_carlo_figure_relative.py` | `results/figure_monte_carlo_relative.png/.pdf`, `monte_carlo_statistics.csv` | Figure 5 of the article |
-| `scripts/plot_monte_carlo_figure.py` | `results/figure_monte_carlo.png/.pdf`, `monte_carlo_dispersion.csv` | dispersion measures with bootstrap intervals (not in the article) |
-| `scripts/contribution_tables.py` | `results/contribution_tables.xlsx` | contribution tables in SI3 |
-
-These scripts use objects from an SI4 session: run SI4 interactively, then paste the script into a new cell.
-
-| Script | Output | Used for |
-|---|---|---|
-| `scripts/contribution_analysis.py` | `results/contributions.csv` | contribution analysis (also part of SI4) |
-| `scripts/bom_contributions.py` | `results/bom_contributions.csv` | R1: BoM contributions per material and region |
-| `scripts/capital_goods_ecoinvent.py` | `results/capital_goods_ecoinvent.csv` | R3: capital goods in the ecoinvent case |
-| `scripts/foreground_infrastructure_ecoinvent.py` | `results/foreground_infrastructure_ecoinvent.csv` | R3: foreground infrastructure in the ecoinvent case |
-
-### 4. CAML route (R4)
-
-The CAML mappings in SI2 (sheets `caml_top5`, `top1_naics_to_exio3h`, `caml_automated`, `caml_human_in_the_loop`) were produced as follows:
-
-1. `caml_naics_matching/caml_top5_naics.py` matches the LCI input descriptions to NAICS 2017 codes with CAML and writes `data/caml_top5_naics.csv` (see `caml_naics_matching/README.md`).
-2. `scripts/naics_exio_candidates.py` lists the EXIOBASE 3 hybrid products that the NAICS–EXIOBASE concordance links to each NAICS code (`results/naics_exio_candidates.csv`).
-3. `scripts/draft_naics_exio_table.py` drafts rows of `data/naics_to_exio3h.csv`. Where the concordance gives several products, one was chosen by hand; the reason is recorded in the `rule` and `note` columns.
+The CAML mappings in SI2 (sheets `caml_top5`, `top1_naics_to_exio3h`, `caml_automated` and `caml_human_in_the_loop`) are used directly by SI4. To regenerate CAML's top-5 NAICS codes per input description, see `caml_naics_matching/README.md`.
 
 ## Licence
 
 - Code: MIT licence (see `LICENSE`).
-- Data, supplementary information and results (`si/`, `data/`, `results/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Data and supplementary information (`si/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The grid mix data in SI2 (sheet `grid_mix`) are from Our World in Data (Ember; Energy Institute); see SI2, sheet `info`, for the full reference.
 - Third-party data and software keep their own licences: EXIOBASE 3 hybrid (CC BY 4.0), ecoinvent (proprietary, not included), CAML (Apache 2.0, installed separately).
 
 ## Citation

@@ -1,4 +1,10 @@
-# External data: third-party or regenerable files, see data/external/README.md
+# Not published: outputs and helper scripts (all results are in SI3)
+results/
+scripts/
+
+# data/: only the folder structure for the CAML matching is published
+data/*
+!data/external/
 data/external/*
 !data/external/README.md
 

@@ -1,4 +1,0 @@
-case,measure,value,bootstrap 2.5th percentile,bootstrap 97.5th percentile
-full LCA,interquartile range / median,0.04219893458072351,0.03348747731040813,0.0492222672160083
-single LCA,interquartile range / median,0.029984637934006554,0.02414519683228343,0.04081029493547968
-full LCA (source SD95),interquartile range / median,0.09901539764287093,0.0789349913116621,0.12300822092847769
