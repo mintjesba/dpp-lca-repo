@@ -17,7 +17,8 @@ REPO = Path(__file__).resolve().parents[1]
 # %% Read descriptions from SI file
 SI2_FILE_LOCATION = REPO / "si" / "SI2 - conversions used.xlsx"
 
-resources = pd.read_excel(SI2_FILE_LOCATION, sheet_name="resources")
+# sheet "manual" was called "resources" before the revision
+resources = pd.read_excel(SI2_FILE_LOCATION, sheet_name="manual")
 descriptions = resources["description"].to_list()
 
 to_remove = [

@@ -1,0 +1,79 @@
+{
+  "title": "Code and data for: Requirements to leverage digital product passports for automated environmental impact assessments",
+  "upload_type": "software",
+  "description": "<p>Proof of concept in which life cycle inventory (LCI) data stored in Digital Product Passport (DPP) entries is linked to a background table (EXIOBASE 3 hybrid) to calculate the cradle-to-gate climate change impact of a single-crystalline silicon PV panel automatically. Includes the supplementary information (SI1-SI4), the CAML matching of input descriptions to NAICS codes, the import of EXIOBASE 3 hybrid into Brightway 2, the Monte Carlo runs and the contribution analysis.</p><p>Code and data for the article “Requirements to leverage digital product passports for automated environmental impact assessments” (Journal of Industrial Ecology, submitted). Code: MIT licence. Data, supplementary information and results: CC BY 4.0. EXIOBASE 3 hybrid and ecoinvent are not included; see README.md.</p>",
+  "creators": [
+    {
+      "name": "Mintjes, Berend Arne",
+      "affiliation": "Institute of Environmental Sciences (CML), Leiden University"
+    },
+    {
+      "name": "Li, Chen",
+      "affiliation": "Institute of Environmental Sciences (CML), Leiden University; TNO"
+    },
+    {
+      "name": "Hischier, Roland",
+      "affiliation": "Empa, Technology and Society Laboratory"
+    },
+    {
+      "name": "Bouman, Evert A.",
+      "affiliation": "TNO; NILU"
+    },
+    {
+      "name": "Booto, Gaylord K.",
+      "affiliation": "NILU"
+    },
+    {
+      "name": "Muller, Stephanie",
+      "affiliation": "BRGM"
+    },
+    {
+      "name": "Cunha, Sónia",
+      "affiliation": "Institute of Environmental Sciences (CML), Leiden University"
+    },
+    {
+      "name": "Moran, Daniel D.",
+      "affiliation": "NILU; Tohoku University"
+    },
+    {
+      "name": "Merciai, Stefano",
+      "affiliation": "Institute of Environmental Sciences (CML), Leiden University"
+    },
+    {
+      "name": "Tukker, Arnold",
+      "affiliation": "Institute of Environmental Sciences (CML), Leiden University"
+    },
+    {
+      "name": "Mogollón, José M.",
+      "affiliation": "Institute of Environmental Sciences (CML), Leiden University"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "digital product passport",
+    "life cycle assessment",
+    "life cycle inventory",
+    "EXIOBASE",
+    "Brightway"
+  ],
+  "grants": [
+    {
+      "id": "10.13039/501100000780::101092281"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.10148587",
+      "relation": "requires",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/amazon-science/carbon-assessment-with-ml",
+      "relation": "requires",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

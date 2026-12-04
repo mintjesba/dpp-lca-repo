@@ -1,6 +1,13 @@
-# External data that cannot be redistributed (EXIOBASE downloads, ecoinvent, ...)
+# External data: third-party or regenerable files, see data/external/README.md
 data/external/*
 !data/external/README.md
+
+# CAML source code: installed by caml_naics_matching/environment.yml
+# (pip -e git+https://github.com/amazon-science/carbon-assessment-with-ml@45b912a)
+caml_naics_matching/src/
+
+# Brightway import cache of EXIOBASE 3 hybrid (~1 GB), rebuilt by bw_exiobase_import.py
+exio3_in_brightway2/saved_data/
 
 # Office lock and temp files
 ~$*
@@ -9,13 +16,10 @@ data/external/*
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .ipynb_checkpoints/
 .venv/
 .env
-
-# intermediate results
-results/*
-scripts/*
 
 # Editors and OS
 .vscode/

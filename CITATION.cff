@@ -1,18 +1,24 @@
 cff-version: 1.2.0
-message: "If you use this code or data, please cite the article listed under preferred-citation."
+message: "If you use this code or data, please cite the article listed under preferred-citation and this repository."
 type: software
 title: "Code and data for: Requirements to leverage digital product passports for automated environmental impact assessments"
-version: 0.1.0
-# TODO: add after creating the GitHub repository / Zenodo release
-# repository-code: "https://github.com/<user>/<repo>"
+abstract: >-
+  Proof of concept in which life cycle inventory (LCI) data stored in Digital Product
+  Passport (DPP) entries is linked to a background table (EXIOBASE 3 hybrid) to
+  calculate the cradle-to-gate climate change impact of a single-crystalline silicon
+  PV panel automatically. Includes the supplementary information (SI1-SI4), the CAML
+  matching of input descriptions to NAICS codes, the import of EXIOBASE 3 hybrid into
+  Brightway 2, the Monte Carlo runs and the contribution analysis.
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/mintjesba/dpp-lca-repo"
+# Add after the first Zenodo release (use the DOI of that version):
 # doi: "10.5281/zenodo.XXXXXXX"
-# license: MIT
 authors: &authors
   - family-names: Mintjes
     given-names: Berend Arne
     email: b.a.mintjes@cml.leidenuniv.nl
     affiliation: "Institute of Environmental Sciences (CML), Leiden University"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
   - family-names: Li
     given-names: Chen
     affiliation: "Institute of Environmental Sciences (CML), Leiden University; TNO"
@@ -22,7 +28,7 @@ authors: &authors
   - family-names: Bouman
     given-names: Evert A.
     affiliation: "TNO; NILU"
-  - family-names: Bootoo
+  - family-names: Booto
     given-names: Gaylord K.
     affiliation: "NILU"
   - family-names: Muller
@@ -53,8 +59,6 @@ preferred-citation:
   type: article
   title: "Requirements to leverage digital product passports for automated environmental impact assessments"
   authors: *authors
+  journal: "Journal of Industrial Ecology"
   status: submitted
-  # TODO: update on acceptance
-  # journal: "<journal>"
-  # year: 2027
-  # doi: "<doi>"
+  # On acceptance: remove status, add year and doi
